@@ -51,8 +51,8 @@
 
 :root {
   --radius: 0.375rem;
-  --font-body: "DM Sans", sans-serif;
-  --font-display: "Instrument Serif", Georgia, serif;
+  --font-body: "Merriweather", Georgia, serif;
+  --font-display: "Merriweather", Georgia, serif;
   --background: oklch(0.982 0.008 85);
   --foreground: oklch(0.16 0.012 65);
   --card: oklch(0.996 0.004 85);
@@ -247,7 +247,7 @@
   font-family: var(--font-display);
   font-size: 8.25rem;
   font-weight: 400;
-  line-height: 0.92;
+  line-height: 1.02;
   letter-spacing: 0;
 }
 
@@ -282,7 +282,7 @@
   color: var(--muted-foreground);
   font-family: var(--font-display);
   font-size: 1.5rem;
-  line-height: 1.35;
+  line-height: 1.55;
 }
 
 .intro-focus {
@@ -357,7 +357,7 @@
   font-family: var(--font-display);
   font-size: 4.7rem;
   font-weight: 400;
-  line-height: 0.98;
+  line-height: 1.12;
   letter-spacing: 0;
 }
 
@@ -401,9 +401,8 @@
 
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: 26px;
-  row-gap: 58px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 52px 28px;
 }
 
 .project-card {
@@ -411,21 +410,6 @@
   min-width: 0;
   color: var(--foreground);
   text-decoration: none;
-}
-
-.project-card:nth-child(6n + 1),
-.project-card:nth-child(6n + 4) {
-  grid-column: span 7;
-}
-
-.project-card:nth-child(6n + 2),
-.project-card:nth-child(6n + 3) {
-  grid-column: span 5;
-}
-
-.project-card:nth-child(6n + 5),
-.project-card:nth-child(6n + 6) {
-  grid-column: span 6;
 }
 
 .project-card__media {
@@ -501,7 +485,7 @@
   font-family: var(--font-display);
   font-size: 1.65rem;
   font-weight: 400;
-  line-height: 1.16;
+  line-height: 1.35;
 }
 
 .empty-projects {
@@ -571,6 +555,22 @@
   line-height: 1.35;
 }
 
+.tools-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tools-list li {
+  padding-top: 9px;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
 .contact-section {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -585,7 +585,7 @@
   font-family: var(--font-display);
   font-size: 4.1rem;
   font-weight: 400;
-  line-height: 1.02;
+  line-height: 1.14;
   letter-spacing: 0;
 }
 
@@ -641,8 +641,7 @@
   }
 
   .project-grid {
-    column-gap: 18px;
-    row-gap: 44px;
+    gap: 42px 22px;
   }
 
   .about-layout,
@@ -762,14 +761,6 @@
   .project-grid {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 36px;
-  }
-
-  .project-card:nth-child(n) {
-    grid-column: 1 / -1;
-  }
-
-  .project-card__media {
-    aspect-ratio: 1.22;
   }
 
   .project-card__open {

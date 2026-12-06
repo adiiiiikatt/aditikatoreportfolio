@@ -7,6 +7,7 @@ import {
   categoryFilters,
   contactEmail,
   portfolioProjects,
+  portfolioTools,
   type ProjectFilter,
 } from "@/lib/portfolio-data";
 
@@ -45,7 +46,7 @@ function Portfolio() {
           AK<span>.</span>
         </a>
         <nav className="site-nav" aria-label="Main navigation">
-          <a href="#projects">Selected work</a>
+          <a href="#projects">Work</a>
           <a href="#about">About</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -73,7 +74,7 @@ function Portfolio() {
           <span>UI/UX Design</span>
           <span>Graphic Design</span>
           <span>Visual Storytelling</span>
-          <a href="#projects" aria-label="Scroll to selected work">
+          <a href="#projects" aria-label="Scroll to work">
             <ArrowDownRight aria-hidden="true" />
           </a>
         </div>
@@ -81,7 +82,7 @@ function Portfolio() {
 
       <section className="work-section portfolio-container" id="projects" aria-labelledby="work-title">
         <div className="section-topline">
-          <p className="section-index">01 <span>—</span> Selected work</p>
+          <p className="section-index">01 <span>—</span> Work</p>
           <p className="section-note">A collection of ideas made tangible.</p>
         </div>
         <div className="work-heading-row">
@@ -166,7 +167,11 @@ function Portfolio() {
           </div>
           <div className="practice-item">
             <p className="practice-label">Tools</p>
-            <p className="practice-value">Figma · Adobe Photoshop</p>
+            <ul className="tools-list" aria-label="Design tools">
+              {portfolioTools.map((tool) => (
+                <li key={tool}>{tool}</li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
@@ -188,11 +193,9 @@ function Portfolio() {
           >
             LinkedIn <ArrowUpRight aria-hidden="true" />
           </a>
-          {contactEmail ? (
-            <a href={`mailto:${contactEmail}`}>Email <ArrowUpRight aria-hidden="true" /></a>
-          ) : (
-            <span className="contact-pending">Email address to be added</span>
-          )}
+          <a href={`mailto:${contactEmail}`}>
+            {contactEmail} <ArrowUpRight aria-hidden="true" />
+          </a>
         </div>
         <div className="footer-note">
           <span>Aditi Katore</span>
