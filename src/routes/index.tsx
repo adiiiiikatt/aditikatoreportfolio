@@ -1,13 +1,12 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
   categoryFilters,
   contactEmail,
   portfolioProjects,
-  portfolioTools,
   type ProjectFilter,
 } from "@/lib/portfolio-data";
 
@@ -46,39 +45,43 @@ function Portfolio() {
           AK<span>.</span>
         </a>
         <nav className="site-nav" aria-label="Main navigation">
-          <a href="#projects">Work</a>
+          <a href="#projects">Selected work</a>
           <a href="#about">About</a>
           <a href="#contact">Contact</a>
         </nav>
+        <a className="availability-link" href="https://www.behance.net/aditikatore26" target="_blank" rel="noreferrer">
+          Available for freelance <ArrowUpRight aria-hidden="true" />
+        </a>
       </header>
 
       <section className="intro portfolio-container" id="top" aria-labelledby="intro-title">
-        <div className="intro-hero">
-          <div className="intro-title-column">
-            <p className="intro-kicker">HELLO, I'M</p>
-            <h1 className="intro-title" id="intro-title">
-              ADITI <span>KATORE</span>
-            </h1>
-            <a className="intro-cta" href="#projects">
-              Explore my work <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-          <div className="intro-copy">
-            <p className="intro-role">Visual Communication Designer</p>
-            <p className="intro-statement">
-              I design thoughtful digital experiences and compelling visual identities through
-              UI/UX, graphic design and visual storytelling.
-            </p>
-            <p className="intro-location">
-              Based in India <span>·</span> Available for creative opportunities
-            </p>
-          </div>
+        <p className="intro-kicker">
+          <span className="intro-kicker__dot" aria-hidden="true" />
+          Visual communication designer <span className="intro-location">— Pune, India</span>
+        </p>
+        <h1 className="intro-title" id="intro-title">
+          Aditi <span>Katore</span>
+        </h1>
+        <div className="intro-details">
+          <p className="intro-role">Visual Communication Designer</p>
+          <p className="intro-statement">
+            “I create thoughtful digital experiences and expressive visual designs that connect
+            ideas with people.”
+          </p>
+        </div>
+        <div className="intro-focus" aria-label="Areas of focus">
+          <span>UI/UX Design</span>
+          <span>Graphic Design</span>
+          <span>Visual Storytelling</span>
+          <a href="#projects" aria-label="Scroll to selected work">
+            <ArrowDownRight aria-hidden="true" />
+          </a>
         </div>
       </section>
 
       <section className="work-section portfolio-container" id="projects" aria-labelledby="work-title">
         <div className="section-topline">
-          <p className="section-index">01 <span>—</span> Work</p>
+          <p className="section-index">01 <span>—</span> Selected work</p>
           <p className="section-note">A collection of ideas made tangible.</p>
         </div>
         <div className="work-heading-row">
@@ -163,11 +166,7 @@ function Portfolio() {
           </div>
           <div className="practice-item">
             <p className="practice-label">Tools</p>
-            <ul className="tools-list" aria-label="Design tools">
-              {portfolioTools.map((tool) => (
-                <li key={tool}>{tool}</li>
-              ))}
-            </ul>
+            <p className="practice-value">Figma · Adobe Photoshop</p>
           </div>
         </div>
       </section>
@@ -189,9 +188,11 @@ function Portfolio() {
           >
             LinkedIn <ArrowUpRight aria-hidden="true" />
           </a>
-          <a href={`mailto:${contactEmail}`}>
-            {contactEmail} <ArrowUpRight aria-hidden="true" />
-          </a>
+          {contactEmail ? (
+            <a href={`mailto:${contactEmail}`}>Email <ArrowUpRight aria-hidden="true" /></a>
+          ) : (
+            <span className="contact-pending">Email address to be added</span>
+          )}
         </div>
         <div className="footer-note">
           <span>Aditi Katore</span>

@@ -29,16 +29,7 @@ export type PortfolioProject = {
   cover: string;
 };
 
-export const contactEmail = "aditikatore4@gmail.com";
-
-export const portfolioTools = [
-  "Figma",
-  "Adobe Illustrator (AI)",
-  "Adobe Photoshop (PS)",
-  "Adobe InDesign",
-  "Adobe After Effects",
-  "Jitter",
-] as const;
+export const contactEmail: string | null = null;
 
 export const portfolioProjects: PortfolioProject[] = [
   {
@@ -85,7 +76,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     title: "Bhakti Cure – Community Healthcare Website Case Study",
-    category: "Branding & Visual Identity",
+    category: "UI/UX Design",
     href: "https://www.behance.net/gallery/241592123/Bhakti-Cure-Community-Healthcare-Website-Case-Study",
     cover: bhaktiCureCover.url,
   },
