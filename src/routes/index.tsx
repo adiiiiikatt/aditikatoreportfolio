@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -50,33 +50,29 @@ function Portfolio() {
           <a href="#about">About</a>
           <a href="#contact">Contact</a>
         </nav>
-        <a className="availability-link" href="https://www.behance.net/aditikatore26" target="_blank" rel="noreferrer">
-          Available for freelance <ArrowUpRight aria-hidden="true" />
-        </a>
       </header>
 
       <section className="intro portfolio-container" id="top" aria-labelledby="intro-title">
-        <p className="intro-kicker">
-          <span className="intro-kicker__dot" aria-hidden="true" />
-          Visual communication designer <span className="intro-location">— Pune, India</span>
-        </p>
-        <h1 className="intro-title" id="intro-title">
-          Aditi <span>Katore</span>
-        </h1>
-        <div className="intro-details">
-          <p className="intro-role">Visual Communication Designer</p>
-          <p className="intro-statement">
-            “I create thoughtful digital experiences and expressive visual designs that connect
-            ideas with people.”
-          </p>
-        </div>
-        <div className="intro-focus" aria-label="Areas of focus">
-          <span>UI/UX Design</span>
-          <span>Graphic Design</span>
-          <span>Visual Storytelling</span>
-          <a href="#projects" aria-label="Scroll to work">
-            <ArrowDownRight aria-hidden="true" />
-          </a>
+        <div className="intro-hero">
+          <div className="intro-title-column">
+            <p className="intro-kicker">HELLO, I'M</p>
+            <h1 className="intro-title" id="intro-title">
+              ADITI <span>KATORE</span>
+            </h1>
+            <a className="intro-cta" href="#projects">
+              Explore my work <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div className="intro-copy">
+            <p className="intro-role">Visual Communication Designer</p>
+            <p className="intro-statement">
+              I design thoughtful digital experiences and compelling visual identities through
+              UI/UX, graphic design and visual storytelling.
+            </p>
+            <p className="intro-location">
+              Based in India <span>·</span> Available for creative opportunities
+            </p>
+          </div>
         </div>
       </section>
 
