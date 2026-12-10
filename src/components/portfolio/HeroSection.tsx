@@ -10,19 +10,14 @@ export function HeroSection() {
         Visual communication designer <span className="intro-location">— Pune, India</span>
       </p>
 
+      <div className="intro-portrait" aria-hidden="true">
+        <img src={portraitSrc} alt="" width={960} height={1200} loading="eager" />
+      </div>
+
       <div className="intro-namerow">
         <h1 className="intro-title" id="intro-title">
           Aditi <span>Katore</span>
         </h1>
-        <div className="intro-portrait">
-          <img
-            src={portraitSrc}
-            alt="Portrait of Aditi Katore"
-            width={480}
-            height={600}
-            loading="eager"
-          />
-        </div>
       </div>
 
       <div className="intro-details">
