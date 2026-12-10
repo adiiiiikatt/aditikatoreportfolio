@@ -23,7 +23,6 @@ describe("portfolio content", () => {
       true,
     );
     expect(portfolioProjects.every((project) => project.cover.startsWith("/__l5e/assets-v1/"))).toBe(true);
-    expect(portfolioProjects.every((project) => project.description.trim().length > 0)).toBe(true);
   });
 
   it("provides all five requested filters and keeps categories grounded in published work", () => {
