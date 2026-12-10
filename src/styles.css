@@ -280,9 +280,11 @@
 }
 .intro-portrait {
   flex-shrink: 0;
-  width: clamp(150px, 17vw, 240px);
+  width: clamp(200px, 26vw, 380px);
   aspect-ratio: 4 / 5;
   overflow: hidden;
+  animation: portrait-in 900ms cubic-bezier(0.22, 1, 0.36, 1) both, portrait-float 6s ease-in-out 1s infinite;
+  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 400ms ease;
   border: 1px solid var(--border);
   border-radius: 999px 999px 24px 24px;
   background: var(--secondary);
@@ -294,6 +296,27 @@
   height: 100%;
   object-fit: cover;
   object-position: 50% 22%;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.intro-portrait:hover {
+  animation-play-state: running, paused;
+  transform: translateY(-6px) rotate(-1.5deg);
+  box-shadow: 0 30px 60px -24px color-mix(in oklab, var(--primary) 55%, transparent);
+}
+.intro-portrait:hover img {
+  transform: scale(1.06);
+}
+@keyframes portrait-in {
+  from { opacity: 0; transform: translateY(28px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes portrait-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-portrait { animation: none; }
+  .intro-portrait, .intro-portrait img { transition: none; }
 }
 .intro-details {
   display: grid;
@@ -353,7 +376,7 @@
 }
 @media (max-width: 900px) {
   .intro-title {
-    font-size: 6.5rem;
+    font-size: 5.5rem;
   }
 }
 @media (max-width: 640px) {
@@ -374,7 +397,7 @@
     line-height: 0.95;
   }
   .intro-portrait {
-    width: 110px;
+    width: 150px;
   }
   .intro-details {
     grid-template-columns: 1fr;
