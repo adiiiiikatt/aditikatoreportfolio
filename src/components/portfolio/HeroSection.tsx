@@ -1,72 +1,43 @@
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowDownRight } from "lucide-react";
 
-const FOCUS_AREAS = ["UI/UX Design", "Graphic Design", "Visual Storytelling"] as const;
-const BEHANCE_URL = "https://www.behance.net/aditikatore26";
+import portraitSrc from "@/assets/aditi-photo.jpeg";
 
 export function HeroSection() {
   return (
-    <section
-      className="portfolio-container pt-14 pb-16 md:pt-24 md:pb-24 lg:pt-28 lg:pb-32"
-      id="top"
-      aria-labelledby="intro-title"
-    >
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="m-0 text-xs font-medium tracking-[0.08em] text-muted-foreground uppercase">
-          <span className="font-semibold text-foreground">Aditi Katore</span>
-          <span className="px-2 text-primary" aria-hidden="true">
-            ·
-          </span>
-          Visual communication designer <span className="hidden sm:inline">— Pune, India</span>
-        </p>
+    <section className="intro portfolio-container" id="top" aria-labelledby="intro-title">
+      <p className="intro-kicker">
+        <span className="intro-kicker__dot" aria-hidden="true" />
+        Visual communication designer <span className="intro-location">— Pune, India</span>
+      </p>
 
-        <a
-          href={BEHANCE_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="group inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-foreground no-underline transition-colors duration-200 hover:border-foreground/35"
-        >
-          <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
-          <span>Available for freelance</span>
-          <ArrowUpRight
-            className="h-3.5 w-3.5 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
-            aria-hidden="true"
+      <div className="intro-namerow">
+        <h1 className="intro-title" id="intro-title">
+          Aditi <span>Katore</span>
+        </h1>
+        <div className="intro-portrait">
+          <img
+            src={portraitSrc}
+            alt="Portrait of Aditi Katore"
+            width={480}
+            height={600}
+            loading="eager"
           />
-        </a>
+        </div>
       </div>
 
-      <h1
-        className="font-display mt-10 mb-12 max-w-[18ch] text-[clamp(2.75rem,6.6vw,6.25rem)] leading-[0.98] font-normal tracking-[-0.02em] text-foreground md:mt-14 md:mb-16"
-        id="intro-title"
-      >
-        “I create <em className="text-primary italic">thoughtful</em> digital experiences and{" "}
-        <em className="text-primary italic">expressive</em> visual designs that connect ideas with{" "}
-        <em className="text-primary italic">people.</em>”
-      </h1>
-
-      <div className="flex flex-wrap items-center justify-between gap-6 border-t border-border pt-6 md:pt-8">
-        <ul
-          className="m-0 flex list-none flex-wrap items-center gap-2 p-0"
-          aria-label="Areas of focus"
-        >
-          {FOCUS_AREAS.map((area) => (
-            <li
-              key={area}
-              className="rounded-full border border-border bg-card/80 px-3.5 py-1.5 text-xs font-medium text-foreground"
-            >
-              {area}
-            </li>
-          ))}
-        </ul>
-
-        <a
-          href="#projects"
-          aria-label="Scroll to selected work"
-          className="group inline-flex items-center gap-2 text-sm font-medium text-foreground no-underline transition-colors duration-200 hover:text-primary"
-        >
-          <span>Selected work</span>
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card transition-all duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:border-primary group-hover:text-primary">
-            <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
-          </span>
+      <div className="intro-details">
+        <p className="intro-role">Visual Communication Designer</p>
+        <p className="intro-statement">
+          “I create thoughtful digital experiences and expressive visual designs that connect ideas
+          with people.”
+        </p>
+      </div>
+      <div className="intro-focus" aria-label="Areas of focus">
+        <span>UI/UX Design</span>
+        <span>Graphic Design</span>
+        <span>Visual Storytelling</span>
+        <a href="#projects" aria-label="Scroll to selected work">
+          <ArrowDownRight aria-hidden="true" />
         </a>
       </div>
     </section>
