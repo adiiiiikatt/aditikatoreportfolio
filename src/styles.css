@@ -5,13 +5,13 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --radius-sm: var(--radius-token-sm);
-  --radius-md: var(--radius-token-md);
-  --radius-lg: var(--radius-token-lg);
-  --radius-xl: var(--radius-token-xl);
-  --radius-2xl: calc(var(--radius-token-xl) + 4px);
-  --radius-3xl: calc(var(--radius-token-xl) + 8px);
-  --radius-4xl: calc(var(--radius-token-xl) + 12px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -50,96 +50,52 @@
 }
 
 :root {
-  /* ==========================================================================
-     PALETTE TOKENS — Edit --palette-accent to update the primary accent site-wide
-     ========================================================================== */
-  --palette-ivory: #faf8f5;
-  --palette-surface: #ffffff;
-  --palette-surface-subtle: #f2ede5;
-  --palette-ink: #191715;
-  --palette-ink-muted: #5a544c;
-  --palette-border: #e3dcd1;
-  --palette-border-strong: #cdc3b4;
-  --palette-accent: #b03e19;
-  --palette-accent-hover: #963313;
-  --palette-accent-soft: #f8ece6;
-  --palette-accent-ink: #ffffff;
-
-  /* ==========================================================================
-     SEMANTIC COLOR TOKENS (shadcn/ui + Tailwind v4)
-     ========================================================================== */
-  --background: var(--palette-ivory);
-  --foreground: var(--palette-ink);
-  --card: var(--palette-surface);
-  --card-foreground: var(--palette-ink);
-  --popover: var(--palette-surface);
-  --popover-foreground: var(--palette-ink);
-  --primary: var(--palette-accent);
-  --primary-foreground: var(--palette-accent-ink);
-  --secondary: var(--palette-surface-subtle);
-  --secondary-foreground: var(--palette-ink);
-  --muted: var(--palette-surface-subtle);
-  --muted-foreground: var(--palette-ink-muted);
-  --accent: var(--palette-accent-soft);
-  --accent-foreground: var(--palette-ink);
-  --destructive: #c43c2b;
-  --destructive-foreground: #ffffff;
-  --border: var(--palette-border);
-  --input: var(--palette-border);
-  --ring: var(--palette-accent);
-  --chart-1: var(--palette-accent);
-  --chart-2: #3b7d6c;
-  --chart-3: #3e5b7d;
-  --chart-4: #b9892f;
-  --chart-5: #7d4e7d;
-  --sidebar: var(--palette-surface-subtle);
-  --sidebar-foreground: var(--palette-ink);
-  --sidebar-primary: var(--palette-accent);
-  --sidebar-primary-foreground: var(--palette-accent-ink);
-  --sidebar-accent: var(--palette-accent-soft);
-  --sidebar-accent-foreground: var(--palette-ink);
-  --sidebar-border: var(--palette-border);
-  --sidebar-ring: var(--palette-accent);
-
-  /* ==========================================================================
-     TYPOGRAPHY TOKENS
-     ========================================================================== */
+  /* Original Aditi palette (OKLCH) */
+  --radius: 0.5rem;
   --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
   --font-display: "Instrument Serif", Georgia, serif;
+  --background: oklch(0.982 0.008 85);
+  --foreground: oklch(0.16 0.012 65);
+  --card: oklch(0.996 0.004 85);
+  --card-foreground: oklch(0.16 0.012 65);
+  --popover: oklch(0.996 0.004 85);
+  --popover-foreground: oklch(0.16 0.012 65);
+  --primary: oklch(0.62 0.19 43);
+  --primary-foreground: oklch(0.99 0.005 85);
+  --secondary: oklch(0.95 0.012 85);
+  --secondary-foreground: oklch(0.22 0.014 65);
+  --muted: oklch(0.955 0.012 85);
+  --muted-foreground: oklch(0.49 0.018 65);
+  --accent: oklch(0.91 0.06 74);
+  --accent-foreground: oklch(0.23 0.04 48);
+  --destructive: oklch(0.56 0.2 28);
+  --destructive-foreground: oklch(0.99 0.005 85);
+  --border: oklch(0.86 0.015 78);
+  --input: oklch(0.86 0.015 78);
+  --ring: oklch(0.62 0.19 43);
+  --chart-1: oklch(0.62 0.19 43);
+  --chart-2: oklch(0.58 0.12 166);
+  --chart-3: oklch(0.48 0.08 245);
+  --chart-4: oklch(0.77 0.16 92);
+  --chart-5: oklch(0.65 0.17 314);
+  --sidebar: oklch(0.955 0.012 85);
+  --sidebar-foreground: oklch(0.16 0.012 65);
+  --sidebar-primary: oklch(0.62 0.19 43);
+  --sidebar-primary-foreground: oklch(0.99 0.005 85);
+  --sidebar-accent: oklch(0.91 0.06 74);
+  --sidebar-accent-foreground: oklch(0.23 0.04 48);
+  --sidebar-border: oklch(0.86 0.015 78);
+  --sidebar-ring: oklch(0.62 0.19 43);
 
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.25rem;
-  --text-2xl: 1.5rem;
-  --text-display-sm: clamp(1.5rem, 2.2vw, 2rem);
-  --text-display-md: clamp(2.5rem, 4.5vw, 4rem);
-  --text-display-lg: clamp(3.5rem, 9.2vw, 7.5rem);
-
-  /* ==========================================================================
-     SPACING TOKENS (8px base rhythm)
-     ========================================================================== */
-  --space-1: 0.5rem; /* 8px */
-  --space-2: 1rem; /* 16px */
-  --space-3: 1.5rem; /* 24px */
-  --space-4: 2rem; /* 32px */
-  --space-5: 2.5rem; /* 40px */
-  --space-6: 3rem; /* 48px */
-  --space-8: 4rem; /* 64px */
-  --space-10: 5rem; /* 80px */
-  --space-12: 6rem; /* 96px */
-  --space-16: 8rem; /* 128px */
-
-  /* ==========================================================================
-     RADIUS & MOTION TOKENS
-     ========================================================================== */
-  --radius: 0.5rem;
-  --radius-token-sm: 0.375rem;
-  --radius-token-md: 0.5rem;
-  --radius-token-lg: 0.75rem;
-  --radius-token-xl: 1rem;
-  --radius-pill: 9999px;
+  /* 8px spacing & motion rhythm tokens */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-6: 3rem;
+  --space-8: 4rem;
+  --space-12: 6rem;
+  --space-16: 8rem;
 
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 180ms;
@@ -149,17 +105,33 @@
 
 .dark {
   color-scheme: dark;
-  --palette-ivory: #171513;
-  --palette-surface: #211e1b;
-  --palette-surface-subtle: #2a2622;
-  --palette-ink: #f6f2eb;
-  --palette-ink-muted: #b5aca0;
-  --palette-border: #38332d;
-  --palette-border-strong: #4d463e;
-  --palette-accent: #e06d44;
-  --palette-accent-hover: #ea825d;
-  --palette-accent-soft: #3a261f;
-  --palette-accent-ink: #171513;
+  --background: oklch(0.19 0.012 65);
+  --foreground: oklch(0.96 0.008 85);
+  --card: oklch(0.23 0.012 65);
+  --card-foreground: oklch(0.96 0.008 85);
+  --popover: oklch(0.23 0.012 65);
+  --popover-foreground: oklch(0.96 0.008 85);
+  --primary: oklch(0.72 0.16 48);
+  --primary-foreground: oklch(0.18 0.015 65);
+  --secondary: oklch(0.29 0.012 65);
+  --secondary-foreground: oklch(0.96 0.008 85);
+  --muted: oklch(0.29 0.012 65);
+  --muted-foreground: oklch(0.73 0.018 75);
+  --accent: oklch(0.34 0.05 64);
+  --accent-foreground: oklch(0.96 0.008 85);
+  --destructive: oklch(0.68 0.17 27);
+  --destructive-foreground: oklch(0.99 0.005 85);
+  --border: oklch(0.39 0.015 65);
+  --input: oklch(0.39 0.015 65);
+  --ring: oklch(0.72 0.16 48);
+  --sidebar: oklch(0.23 0.012 65);
+  --sidebar-foreground: oklch(0.96 0.008 85);
+  --sidebar-primary: oklch(0.72 0.16 48);
+  --sidebar-primary-foreground: oklch(0.18 0.015 65);
+  --sidebar-accent: oklch(0.34 0.05 64);
+  --sidebar-accent-foreground: oklch(0.96 0.008 85);
+  --sidebar-border: oklch(0.39 0.015 65);
+  --sidebar-ring: oklch(0.72 0.16 48);
 }
 
 @layer base {
@@ -195,23 +167,20 @@
   }
 }
 
-/* ==========================================================================
-   LAYOUT SHELL & EDITORIAL UTILITIES
-   ========================================================================== */
 .portfolio-container {
-  width: min(calc(100% - var(--space-4)), 1320px);
+  width: min(calc(100% - var(--space-4)), 1360px);
   margin-inline: auto;
 }
 
 @media (min-width: 768px) {
   .portfolio-container {
-    width: min(calc(100% - var(--space-8)), 1320px);
+    width: min(calc(100% - var(--space-8)), 1360px);
   }
 }
 
 @media (min-width: 1280px) {
   .portfolio-container {
-    width: min(calc(100% - var(--space-12)), 1320px);
+    width: min(calc(100% - var(--space-12)), 1360px);
   }
 }
 
@@ -223,12 +192,9 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ==========================================================================
-   SCROLL REVEAL & FILTER TRANSITIONS
-   ========================================================================== */
 .reveal {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(14px);
   transition:
     opacity var(--duration-slow) var(--ease-editorial),
     transform var(--duration-slow) var(--ease-editorial);
