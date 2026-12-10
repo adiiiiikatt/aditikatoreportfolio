@@ -21,14 +21,15 @@ export function WorkSection() {
 
   return (
     <section
-      className="portfolio-container border-t border-border py-12 md:py-20 lg:py-28"
+      className="portfolio-container border-t border-border py-16 md:py-24 lg:py-32"
       id="projects"
       aria-labelledby="work-title"
     >
       <div ref={headerRef} data-visible={headerVisible} className="reveal">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <p className="m-0 text-xs font-semibold tracking-wider text-foreground uppercase">
-            01 <span className="px-1 text-primary">—</span> Selected work
+          <p className="m-0 text-xs font-semibold tracking-[0.08em] text-foreground uppercase">
+            <span className="tabular-nums text-primary">01</span>{" "}
+            <span className="px-1.5 text-muted-foreground">/</span> Selected work
           </p>
           <p className="m-0 text-xs text-muted-foreground md:text-sm">
             A collection of ideas made tangible.
@@ -37,7 +38,7 @@ export function WorkSection() {
 
         <div className="mt-8 mb-8 flex flex-wrap items-end justify-between gap-4 md:mt-10 md:mb-10">
           <h2
-            className="font-display m-0 text-[clamp(2.5rem,5.5vw,4.5rem)] leading-[0.98] font-normal tracking-[-0.015em] text-foreground"
+            className="font-display m-0 text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[0.98] font-normal tracking-[-0.015em] text-foreground"
             id="work-title"
           >
             Work that <em className="text-primary italic">connects.</em>
@@ -48,7 +49,7 @@ export function WorkSection() {
         </div>
 
         <div
-          className="-mx-4 mb-8 flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:mx-0 md:mb-12 md:flex-wrap md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden"
+          className="-mx-4 mb-10 flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:mx-0 md:mb-12 md:flex-wrap md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden"
           role="group"
           aria-label="Filter projects by category"
         >
@@ -62,13 +63,16 @@ export function WorkSection() {
                 data-active={isActive}
                 aria-pressed={isActive}
                 onClick={() => setActiveFilter(filter)}
-                className={`h-10 shrink-0 rounded-full border px-4 text-xs font-medium transition-all duration-200 md:text-[0.8125rem] ${
+                className={`h-10 shrink-0 gap-2 rounded-full border px-4 text-xs font-medium transition-all duration-200 md:text-[0.8125rem] ${
                   isActive
                     ? "border-foreground bg-foreground text-background hover:bg-foreground hover:text-background"
-                    : "border-border bg-card/70 text-muted-foreground hover:border-foreground/35 hover:bg-card hover:text-foreground"
+                    : "border-border bg-card text-muted-foreground hover:border-foreground/35 hover:bg-card hover:text-foreground"
                 }`}
               >
-                {filter}
+                {isActive ? (
+                  <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+                ) : null}
+                <span>{filter}</span>
               </Button>
             );
           })}
@@ -86,6 +90,7 @@ export function WorkSection() {
               key={project.title}
               project={project}
               index={index}
+              totalProjects={visibleProjects.length}
               variant={getCardVariant(index)}
             />
           ))}

@@ -6,12 +6,18 @@ import type { PortfolioProject } from "@/lib/portfolio-data";
 type ProjectCardProps = {
   project: PortfolioProject;
   index: number;
+  totalProjects: number;
   variant?: "featured" | "standard" | "spotlight";
 };
 
-export function ProjectCard({ project, index, variant = "standard" }: ProjectCardProps) {
+export function ProjectCard({
+  project,
+  index,
+  totalProjects,
+  variant = "standard",
+}: ProjectCardProps) {
   const { ref, isVisible } = useScrollReveal<HTMLAnchorElement>();
-  const numberLabel = String(index + 1).padStart(2, "0");
+  const numberLabel = `${String(index + 1).padStart(2, "0")} / ${String(totalProjects).padStart(2, "0")}`;
 
   const spanClass =
     variant === "spotlight"
@@ -28,7 +34,7 @@ export function ProjectCard({ project, index, variant = "standard" }: ProjectCar
       ref={ref}
       data-visible={isVisible}
       style={{ "--reveal-delay": `${Math.min(index, 5) * 45}ms` } as React.CSSProperties}
-      className={`reveal group flex flex-col overflow-hidden rounded-xl border border-border bg-card text-foreground no-underline transition-all duration-300 hover:border-foreground/25 hover:shadow-[0_14px_34px_-18px_rgba(25,23,21,0.18)] ${
+      className={`reveal group flex flex-col overflow-hidden rounded-xl border border-border bg-card text-foreground no-underline transition-all duration-300 hover:-translate-y-1 hover:border-foreground/25 hover:shadow-[0_16px_36px_-18px_rgba(25,23,21,0.16)] ${
         isSpotlight ? "md:grid md:grid-cols-12 md:items-stretch" : ""
       } ${spanClass}`}
       href={project.href}
@@ -39,7 +45,7 @@ export function ProjectCard({ project, index, variant = "standard" }: ProjectCar
       <div
         className={`relative overflow-hidden bg-muted ${
           isSpotlight
-            ? "aspect-[16/10] md:col-span-7 md:aspect-[16/10]"
+            ? "aspect-[16/10] md:col-span-7"
             : isFeatured
               ? "aspect-[16/10]"
               : "aspect-[4/3]"
@@ -52,7 +58,7 @@ export function ProjectCard({ project, index, variant = "standard" }: ProjectCar
           className="block h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
         />
         <span
-          className="absolute right-3.5 bottom-3.5 grid h-10 w-10 place-items-center rounded-full border border-border/70 bg-background/95 text-foreground shadow-sm backdrop-blur-xs transition-all duration-200 group-hover:scale-105 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground group-focus-visible:border-primary group-focus-visible:bg-primary group-focus-visible:text-primary-foreground md:translate-y-1 md:opacity-90 md:group-hover:translate-y-0 md:group-hover:opacity-100"
+          className="absolute right-4 bottom-4 grid h-10 w-10 place-items-center rounded-full border border-border/80 bg-background/95 text-foreground shadow-xs backdrop-blur-xs transition-all duration-200 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground group-focus-visible:border-primary group-focus-visible:bg-primary group-focus-visible:text-primary-foreground"
           aria-hidden="true"
         >
           <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -60,12 +66,12 @@ export function ProjectCard({ project, index, variant = "standard" }: ProjectCar
       </div>
 
       <div
-        className={`flex flex-1 flex-col justify-between gap-3 p-5 md:p-6 ${
+        className={`flex flex-1 flex-col justify-between gap-4 p-5 md:p-6 ${
           isSpotlight ? "md:col-span-5 md:p-8" : ""
         }`}
       >
         <div className="flex items-center justify-between gap-3">
-          <span className="inline-flex items-center rounded-full bg-accent px-2.5 py-0.5 text-[0.6875rem] font-semibold tracking-wider text-primary uppercase">
+          <span className="inline-flex items-center rounded-full border border-border bg-secondary/70 px-3 py-1 text-[0.6875rem] font-medium tracking-wide text-foreground">
             {project.category}
           </span>
           <span className="tabular-nums text-xs font-medium text-muted-foreground">
@@ -76,10 +82,10 @@ export function ProjectCard({ project, index, variant = "standard" }: ProjectCar
         <h3
           className={`font-display m-0 font-normal tracking-[-0.01em] text-foreground transition-colors duration-200 group-hover:text-primary ${
             isSpotlight
-              ? "text-2xl leading-[1.14] md:text-4xl"
+              ? "text-2xl leading-[1.12] md:text-4xl"
               : isFeatured
-                ? "text-2xl leading-[1.16] md:text-[1.75rem]"
-                : "text-xl leading-[1.2] md:text-[1.45rem]"
+                ? "text-2xl leading-[1.15] md:text-[1.85rem]"
+                : "text-xl leading-[1.18] md:text-[1.5rem]"
           }`}
         >
           {project.title}
