@@ -6,7 +6,6 @@ import { useActiveSection } from "@/hooks/use-scroll-reveal";
 const NAV_ITEMS = [
   { id: "projects", label: "Selected work", href: "#projects" },
   { id: "about", label: "About", href: "#about" },
-  { id: "contact", label: "Contact", href: "#contact" },
 ] as const;
 
 const SECTION_IDS = ["projects", "about", "contact"] as const;
@@ -55,47 +54,43 @@ export function SiteHeader() {
           AK<span className="text-primary">.</span>
         </a>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Main navigation">
-          {NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.id;
-            return (
-              <a
-                key={item.id}
-                href={item.href}
-                aria-current={isActive ? "location" : undefined}
-                className={`relative py-1 text-sm no-underline transition-colors duration-200 ${
-                  isActive
-                    ? "font-medium text-foreground"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {item.label}
-                <span
-                  aria-hidden="true"
-                  className={`absolute inset-x-0 -bottom-0.5 h-0.5 origin-left rounded-full bg-primary transition-transform duration-200 ${
-                    isActive ? "scale-x-100" : "scale-x-0"
+        <div className="flex items-center gap-6 md:gap-8">
+          <nav className="hidden items-center gap-7 md:flex" aria-label="Main navigation">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`group relative py-1 text-sm no-underline transition-colors duration-200 ${
+                    isActive
+                      ? "font-medium text-foreground"
+                      : "text-muted-foreground hover:text-foreground"
                   }`}
-                />
-              </a>
-            );
-          })}
-        </nav>
+                >
+                  {item.label}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-x-0 -bottom-0.5 h-px origin-left bg-primary transition-transform duration-200 ease-out ${
+                      isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                    }`}
+                  />
+                </a>
+              );
+            })}
+          </nav>
 
-        <div className="flex items-center gap-3">
           <a
-            className="hidden items-center gap-2 rounded-full border border-border bg-card/80 px-3.5 py-1.5 text-xs font-medium text-foreground no-underline transition-colors duration-200 hover:border-primary/50 hover:text-primary md:inline-flex"
-            href={BEHANCE_URL}
-            target="_blank"
-            rel="noreferrer"
+            href="#contact"
+            className="hidden min-h-10 items-center rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground no-underline transition-colors duration-200 hover:bg-foreground hover:text-background md:inline-flex"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
-            Available for freelance
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            Contact
           </a>
 
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:border-primary/50 hover:text-primary md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:border-foreground/40 md:hidden"
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation"
             aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -119,7 +114,7 @@ export function SiteHeader() {
             className="portfolio-container flex flex-col gap-1 py-4"
             aria-label="Mobile navigation"
           >
-            {NAV_ITEMS.map((item) => {
+            {[...NAV_ITEMS, { id: "contact", label: "Contact", href: "#contact" }].map((item) => {
               const isActive = activeSection === item.id;
               return (
                 <a
@@ -141,7 +136,7 @@ export function SiteHeader() {
               );
             })}
             <a
-              className="mt-2 inline-flex items-center justify-between rounded-lg border border-border bg-card px-3 py-3 text-sm font-medium text-foreground no-underline transition-colors hover:border-primary/50 hover:text-primary"
+              className="mt-2 inline-flex items-center justify-between rounded-lg border border-border bg-card px-3 py-3 text-sm font-medium text-foreground no-underline transition-colors hover:border-foreground/35"
               href={BEHANCE_URL}
               target="_blank"
               rel="noreferrer"
