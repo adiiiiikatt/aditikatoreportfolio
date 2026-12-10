@@ -13,6 +13,7 @@ const portraitSrc = Object.values(optionalPortraitModules)[0]?.default ?? null;
 
 export function AboutSection() {
   const { ref, isVisible } = useScrollReveal<HTMLDivElement>();
+  const { ref: portraitRef, isVisible: portraitVisible } = useScrollReveal<HTMLDivElement>();
 
   return (
     <section
@@ -51,13 +52,22 @@ export function AboutSection() {
           </p>
 
           {portraitSrc ? (
-            <div className="pt-2">
-              <img
-                src={portraitSrc}
-                alt="Aditi Katore"
-                loading="lazy"
-                className="aspect-[4/5] w-full max-w-xs rounded-2xl border border-border object-cover shadow-xs"
-              />
+            <div
+              ref={portraitRef}
+              data-visible={portraitVisible}
+              style={{ "--reveal-delay": "90ms" } as React.CSSProperties}
+              className="reveal pt-2"
+            >
+              <div className="aspect-[4/5] w-full max-w-xs overflow-hidden rounded-xl border border-border bg-secondary/40 shadow-xs sm:max-w-sm">
+                <img
+                  src={portraitSrc}
+                  alt="Portrait of Aditi Katore"
+                  width={768}
+                  height={960}
+                  loading="lazy"
+                  className="block h-full w-full object-cover object-[50%_24%]"
+                />
+              </div>
             </div>
           ) : null}
         </div>
