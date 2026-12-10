@@ -45,13 +45,13 @@ export function HeroSection() {
         </div>
 
         {portraitSrc && (
-          <div className="flex-shrink-0 w-full md:w-48 lg:w-56">
-            <div className="aspect-square md:aspect-auto md:h-80 overflow-hidden rounded-lg border border-border">
+          <div className="flex-shrink-0 w-full md:w-auto md:flex-shrink-0">
+            <div className="aspect-[3/4] w-full md:w-64 lg:w-80 overflow-hidden rounded-2xl border border-border/50 shadow-lg shadow-black/5 hover:shadow-xl hover:shadow-black/10 transition-shadow duration-300">
               <img
                 src={portraitSrc}
                 alt="Portrait of Aditi Katore"
                 loading="eager"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-center"
               />
             </div>
           </div>

@@ -1,20 +1,8 @@
-import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { portfolioTools } from "@/lib/portfolio-data";
 
 const DESIGN_FOCUS = ["UI/UX", "Graphic Design", "Visual Storytelling", "Motion UI"] as const;
 
-// Optional portrait: drop a file at src/assets/aditi-photo.jpg (or .jpeg/.png/.webp)
-// and Vite will automatically include it here with no further edits needed.
-const optionalPortraitModules = import.meta.glob<{ default: string }>(
-  "../../assets/aditi-photo.{jpg,jpeg,png,webp}",
-  { eager: true },
-);
-const portraitSrc = Object.values(optionalPortraitModules)[0]?.default ?? null;
-
 export function AboutSection() {
-  const { ref, isVisible } = useScrollReveal<HTMLDivElement>();
-  const { ref: portraitRef, isVisible: portraitVisible } = useScrollReveal<HTMLDivElement>();
-
   return (
     <section
       className="portfolio-container border-t border-border py-16 md:py-24 lg:py-32"
@@ -31,11 +19,7 @@ export function AboutSection() {
         </p>
       </div>
 
-      <div
-        ref={ref}
-        data-visible={isVisible}
-        className="reveal mt-8 grid grid-cols-1 items-start gap-10 md:mt-12 lg:grid-cols-12 lg:gap-16"
-      >
+      <div className="mt-8 grid grid-cols-1 items-start gap-10 md:mt-12 lg:grid-cols-12 lg:gap-16">
         <div className="space-y-6 lg:col-span-5">
           <h2
             className="font-display m-0 text-[clamp(2.5rem,5.2vw,4.5rem)] leading-[0.98] font-normal tracking-[-0.015em] text-foreground"
@@ -50,26 +34,6 @@ export function AboutSection() {
             Based in Pune, India <span className="px-1 text-primary">·</span> Available for
             freelance
           </p>
-
-          {portraitSrc ? (
-            <div
-              ref={portraitRef}
-              data-visible={portraitVisible}
-              style={{ "--reveal-delay": "90ms" } as React.CSSProperties}
-              className="reveal pt-2"
-            >
-              <div className="aspect-[4/5] w-full max-w-xs overflow-hidden rounded-xl border border-border bg-secondary/40 shadow-xs sm:max-w-sm">
-                <img
-                  src={portraitSrc}
-                  alt="Portrait of Aditi Katore"
-                  width={768}
-                  height={960}
-                  loading="lazy"
-                  className="block h-full w-full object-cover object-[50%_24%]"
-                />
-              </div>
-            </div>
-          ) : null}
         </div>
 
         <div className="flex flex-col justify-between gap-10 lg:col-span-7">
