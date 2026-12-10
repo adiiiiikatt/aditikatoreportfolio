@@ -3,6 +3,13 @@ import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 const FOCUS_AREAS = ["UI/UX Design", "Graphic Design", "Visual Storytelling"] as const;
 const BEHANCE_URL = "https://www.behance.net/aditikatore26";
 
+// Import portrait if it exists
+const portraitModules = import.meta.glob<{ default: string }>(
+  "../../assets/aditi-photo.{jpg,jpeg,png,webp}",
+  { eager: true }
+);
+const portraitSrc = Object.values(portraitModules)[0]?.default ?? null;
+
 export function HeroSection() {
   return (
     <section
@@ -10,32 +17,49 @@ export function HeroSection() {
       id="top"
       aria-labelledby="intro-title"
     >
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="m-0 text-xs font-medium tracking-[0.08em] text-muted-foreground uppercase">
-          <span className="font-semibold text-foreground">Aditi Katore</span>
-          <span className="px-2 text-primary" aria-hidden="true">
-            ·
-          </span>
-          Visual communication designer <span className="hidden sm:inline">— Pune, India</span>
-        </p>
+      <div className="flex flex-col md:flex-row items-start justify-between gap-8 md:gap-12">
+        <div className="flex-1">
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-12 md:mb-0">
+            <p className="m-0 text-xs font-medium tracking-[0.08em] text-muted-foreground uppercase">
+              <span className="font-semibold text-foreground">Aditi Katore</span>
+              <span className="px-2 text-primary" aria-hidden="true">
+                ·
+              </span>
+              Visual communication designer <span className="hidden sm:inline">— Pune, India</span>
+            </p>
 
-        <a
-          href={BEHANCE_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="group inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-foreground no-underline transition-colors duration-200 hover:border-foreground/35"
-        >
-          <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
-          <span>Available for freelance</span>
-          <ArrowUpRight
-            className="h-3.5 w-3.5 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
-            aria-hidden="true"
-          />
-        </a>
+            <a
+              href={BEHANCE_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="group inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-foreground no-underline transition-colors duration-200 hover:border-foreground/35"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+              <span>Available for freelance</span>
+              <ArrowUpRight
+                className="h-3.5 w-3.5 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
+                aria-hidden="true"
+              />
+            </a>
+          </div>
+        </div>
+
+        {portraitSrc && (
+          <div className="flex-shrink-0 w-full md:w-48 lg:w-56">
+            <div className="aspect-square md:aspect-auto md:h-80 overflow-hidden rounded-lg border border-border">
+              <img
+                src={portraitSrc}
+                alt="Portrait of Aditi Katore"
+                loading="eager"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        )}
       </div>
 
       <h1
-        className="font-display mt-10 mb-12 max-w-[18ch] text-[clamp(2.75rem,6.6vw,6.25rem)] leading-[0.98] font-normal tracking-[-0.02em] text-foreground md:mt-14 md:mb-16"
+        className="font-display mt-14 mb-12 max-w-[18ch] text-[clamp(2.75rem,6.6vw,6.25rem)] leading-[0.98] font-normal tracking-[-0.02em] text-foreground md:mt-16 md:mb-16"
         id="intro-title"
       >
         “I create <em className="text-primary italic">thoughtful</em> digital experiences and{" "}
