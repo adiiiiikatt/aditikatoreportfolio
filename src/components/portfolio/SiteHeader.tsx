@@ -88,10 +88,7 @@ export function SiteHeader() {
             target="_blank"
             rel="noreferrer"
           >
-            <span
-              className="h-1.5 w-1.5 rounded-full bg-primary"
-              aria-hidden="true"
-            />
+            <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
             Available for freelance
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>

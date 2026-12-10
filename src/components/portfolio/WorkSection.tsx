@@ -3,11 +3,7 @@ import { useState } from "react";
 import { ProjectCard } from "@/components/portfolio/ProjectCard";
 import { Button } from "@/components/ui/button";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
-import {
-  categoryFilters,
-  portfolioProjects,
-  type ProjectFilter,
-} from "@/lib/portfolio-data";
+import { categoryFilters, portfolioProjects, type ProjectFilter } from "@/lib/portfolio-data";
 
 export function WorkSection() {
   const [activeFilter, setActiveFilter] = useState<ProjectFilter>("All Projects");
@@ -29,11 +25,7 @@ export function WorkSection() {
       id="projects"
       aria-labelledby="work-title"
     >
-      <div
-        ref={headerRef}
-        data-visible={headerVisible}
-        className="reveal"
-      >
+      <div ref={headerRef} data-visible={headerVisible} className="reveal">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <p className="m-0 text-xs font-semibold tracking-wider text-foreground uppercase">
             01 <span className="px-1 text-primary">—</span> Selected work

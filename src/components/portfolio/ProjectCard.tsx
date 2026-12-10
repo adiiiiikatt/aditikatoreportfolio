@@ -9,11 +9,7 @@ type ProjectCardProps = {
   variant?: "featured" | "standard" | "spotlight";
 };
 
-export function ProjectCard({
-  project,
-  index,
-  variant = "standard",
-}: ProjectCardProps) {
+export function ProjectCard({ project, index, variant = "standard" }: ProjectCardProps) {
   const { ref, isVisible } = useScrollReveal<HTMLAnchorElement>();
   const numberLabel = String(index + 1).padStart(2, "0");
 

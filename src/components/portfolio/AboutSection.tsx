@@ -1,11 +1,6 @@
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
-const DESIGN_FOCUS = [
-  "UI/UX",
-  "Graphic Design",
-  "Visual Storytelling",
-  "Motion UI",
-] as const;
+const DESIGN_FOCUS = ["UI/UX", "Graphic Design", "Visual Storytelling", "Motion UI"] as const;
 
 const TOOLS = ["Figma", "Adobe Photoshop"] as const;
 

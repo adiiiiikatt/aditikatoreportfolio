@@ -84,7 +84,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Aditi Katore — Visual Communication Designer" },
       {
         name: "description",
-        content: "The portfolio of Aditi Katore, a visual communication designer based in Pune, India.",
+        content:
+          "The portfolio of Aditi Katore, a visual communication designer based in Pune, India.",
       },
       { name: "author", content: "Lovable" },
       { property: "og:title", content: "Aditi Katore — Visual Communication Designer" },
