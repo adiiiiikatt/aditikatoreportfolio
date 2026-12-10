@@ -16,12 +16,16 @@ export function WorkSection() {
   const getCardVariant = (index: number): "featured" | "standard" | "spotlight" => {
     if (visibleProjects.length === 1) return "spotlight";
     if (index < 2) return "featured";
+    // Keep the 3-column rows full: turn leftover cards into 2-up featured rows.
+    const rest = visibleProjects.length - 2;
+    const leftover = rest % 3 === 1 && rest >= 4 ? 4 : rest % 3 === 2 ? 2 : 0;
+    if (index >= visibleProjects.length - leftover) return "featured";
     return "standard";
   };
 
   return (
     <section
-      className="portfolio-container border-t border-border py-16 md:py-24 lg:py-32"
+      className="portfolio-container pt-4 pb-16 md:pt-8 md:pb-24 lg:pt-10 lg:pb-32"
       id="projects"
       aria-labelledby="work-title"
     >

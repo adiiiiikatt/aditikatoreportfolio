@@ -41,9 +41,9 @@ function Portfolio() {
       <main>
         <HeroSection />
         <WorkSection />
+        <AboutSection />
       </main>
       <ContactSection />
-      <AboutSection />
     </div>
   );
 }

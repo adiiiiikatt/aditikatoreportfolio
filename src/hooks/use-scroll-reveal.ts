@@ -28,6 +28,13 @@ export function useScrollReveal<T extends HTMLElement = HTMLElement>(
     const element = ref.current;
     if (!element) return;
 
+    // Anchor jumps (e.g. clicking "About") can land past an element before the
+    // observer fires; reveal anything already above the viewport bottom.
+    if (element.getBoundingClientRect().top < window.innerHeight) {
+      setIsVisible(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];

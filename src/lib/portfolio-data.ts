@@ -29,7 +29,7 @@ export type PortfolioProject = {
   cover: string;
 };
 
-export const contactEmail: string | null = null;
+export const contactEmail: string | null = "aditikatore4@gmail.com";
 
 export const portfolioTools = [
   "Figma",
