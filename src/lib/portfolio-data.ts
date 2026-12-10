@@ -31,6 +31,15 @@ export type PortfolioProject = {
 
 export const contactEmail: string | null = null;
 
+export const portfolioTools = [
+  "Figma",
+  "Adobe Illustrator (AI)",
+  "Adobe Photoshop (PS)",
+  "Adobe InDesign",
+  "Adobe After Effects",
+  "Jitter",
+] as const;
+
 export const portfolioProjects: PortfolioProject[] = [
   {
     title: "K12 Hunar - Connecting Students With Opportunities",

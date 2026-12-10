@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { categoryFilters, portfolioProjects } from "@/lib/portfolio-data";
+import { categoryFilters, portfolioProjects, portfolioTools } from "@/lib/portfolio-data";
 
 describe("portfolio content", () => {
   it("includes all 12 real Behance projects with working project links and covers", () => {
@@ -37,5 +37,16 @@ describe("portfolio content", () => {
     expect(portfolioProjects.filter((project) => project.category === "Graphic Design")).toHaveLength(1);
     expect(portfolioProjects.filter((project) => project.category === "Motion & Experiments")).toHaveLength(1);
     expect(portfolioProjects.filter((project) => project.category === "Branding & Visual Identity")).toHaveLength(0);
+  });
+
+  it("lists the requested design tools", () => {
+    expect(portfolioTools).toEqual([
+      "Figma",
+      "Adobe Illustrator (AI)",
+      "Adobe Photoshop (PS)",
+      "Adobe InDesign",
+      "Adobe After Effects",
+      "Jitter",
+    ]);
   });
 });

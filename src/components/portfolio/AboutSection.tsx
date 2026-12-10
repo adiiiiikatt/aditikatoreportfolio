@@ -1,7 +1,7 @@
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
+import { portfolioTools } from "@/lib/portfolio-data";
 
 const DESIGN_FOCUS = ["UI/UX", "Graphic Design", "Visual Storytelling", "Motion UI"] as const;
-const TOOLS = ["Figma", "Adobe Photoshop"] as const;
 
 // Optional portrait: drop a file at src/assets/aditi-photo.jpg (or .jpeg/.png/.webp)
 // and Vite will automatically include it here with no further edits needed.
@@ -102,7 +102,7 @@ export function AboutSection() {
                 Tools
               </p>
               <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
-                {TOOLS.map((tool) => (
+                {portfolioTools.map((tool) => (
                   <li
                     key={tool}
                     className="rounded-full border border-border bg-card/80 px-3.5 py-1.5 text-xs font-medium text-foreground md:text-sm"
